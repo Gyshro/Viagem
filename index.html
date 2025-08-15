@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viagem Especial</title>
+<style>
+    body {
+        margin: 0;
+        background: #fff;
+        font-family: 'Courier New', monospace;
+        overflow-x: hidden;
+    }
+
+    .intro {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .intro h1 {
+        font-size: 1.4rem;
+        margin-bottom: 30px;
+    }
+
+    .intro button {
+        font-size: 1rem;
+        padding: 10px 20px;
+        border: none;
+        background: black;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .slideshow {
+        display: none;
+        position: relative;
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+        background: white;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .slide {
+        display: none;
+        min-height: 100vh;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+        text-align: center;
+    }
+
+    .slide img {
+        max-width: 80%;
+        height: auto;
+    }
+
+    .float {
+        animation: float 2s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .slide-text {
+        margin-top: 15px;
+        font-size: 1rem;
+        max-width: 90%;
+        white-space: pre-line;
+    }
+
+    .nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 2rem;
+        background: rgba(0,0,0,0.3);
+        color: white;
+        border: none;
+        cursor: pointer;
+        padding: 5px 10px;
+        border-radius: 5px;
+        z-index: 10;
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    @media (max-width: 600px) {
+        .slide-text {
+            font-size: 0.95rem;
+        }
+        .nav-btn {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="intro" id="introScreen">
+    <h1>Aqui, você estará pairando em uma viagem. Aproveite ela.</h1>
+    <button onclick="startSlides()">Ver</button>
+</div>
+
+<div class="slideshow" id="slideshow">
+    <button class="nav-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+    <button class="nav-btn next" onclick="changeSlide(1)">&#10095;</button>
+
+    <div class="slide">
+        <img src="motinha.png" alt="Menina na moto" class="float">
+        <div class="slide-text" id="text1"></div>
+    </div>
+
+    <div class="slide">
+        <div style="display: flex; justify-content: center; align-items: center; gap: 15px;">
+            <img src="motinha.png" alt="Menina na moto" class="float" style="width: 50%;">
+            <img src="placa.png" alt="Placa" style="width: 30%;">
+        </div>
+        <div class="slide-text" id="text2"></div>
+    </div>
+
+    <div class="slide">
+        <img src="quebrada.png" alt="Moto quebrada">
+        <div class="slide-text" id="text3"></div>
+    </div>
+
+    <div class="slide">
+        <img src="rosa.png" alt="Rosa">
+        <div class="slide-text" id="text4"></div>
+    </div>
+
+    <div class="slide">
+        <img src="depeh.png" alt="Menina segurando rosa">
+        <div class="slide-text" id="text5"></div>
+    </div>
+
+    <div class="slide">
+        <img src="pedra.png" alt="Pedra no caminho">
+        <div class="slide-text" id="text6"></div>
+    </div>
+
+    <div class="slide">
+        <img src="pódio.png" alt="Menina no pódio">
+        <div class="slide-text" id="text7"></div>
+    </div>
+</div>
+
+<audio id="bgMusic" src="musica.mp3"></audio>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll(".slide");
+    const music = document.getElementById("bgMusic");
+    let typingTimeout; // para limpar a digitação anterior
+
+    const slideTexts = [
+        "Uma viagem. De repente, uma viagem numa bike elétrica? ''Não vou ser assaltada nessa viagem?'' Sim para ambas as perguntas, mas não uma viagem qualquer,  é uma viagem sobre você. Um percurso que não se resume apenas ao desdenhar dos ventos que brincam nas suas suaves madeixas ou acariciam o seu rosto, mas sobre toda a conjunção de detalhes que tornam a sua existência um caminho fascinante de se acompanhar.  É sobre você ser essa viagem a ser contemplada, de enxergar e ver de perto cada detalhe seu ruminando nesse vasto caminho que podemos chamar de vida. De ver cada pedalada sua em estradas distintas pelas quais você irá trilhar, porque  no fundo, todo destino se torna especial quando é você quem conduz. Afinal, você é essa pessoa fascinante pela qual eu tenho a sorte de acompanhar dia após dia e me alegro em dizer que em qualquer um dos seus caminhos, é muito importante pra mim que você estar perto de mim.",
+        "E, na sua viagem, consigo contemplar diversas surpresas que te ocorrem em pequenos e grandes acontecimentos que surgem no seu caminho, às vezes sem aviso prévio que podem até lhe pegar de surpresa. Mas ai que está uma especialidade muito grande sua... você transforma cada imprevisto em parte da sua paisagem, encara cada curva inesperada como se fosse um pedaço do roteiro e com uma serenidade quase que mágica, você encontra um jeito de seguir seu caminho. Isso define algo ao seu respeito que talvez você tenha amnesia sobre, que é o fato de você ser esplêndida não só quando convém ou quando precisa, mas você dá sempre o seu melhor na trajetória toda e isso te define como pessoa.",
+        "E as vezes você pode tombar feio, se lascar no chão e tropeçar igual o forninho da Giovana no meio dessa trajetória toda (como você pode ver na foto, quebrou tudo). E as vezes, nessa queda toda, posso te ver triste e pensativa como se o mundo, por um momento, ficasse mais silencioso ao seu redor, e você ficasse ali, imersa nos seus próprios pensamentos, tentando compreender o que aconteceu e para onde seguir depois, e as vezes até achando que irá dar tudo errado. As vezes pode até dar errado, mas é exatamente nessas curvas estreitas dessa viagem que eu consigo sempre te ver seguindo adiante, mesmo que com bagagens e cargas que, por mais que você não merecesse carregar, você acaba carregando porque acha que é assim que deve ser. É por meio desses detalhes que ajudar você se torna mais que um prazer, porque partilhar essa viagem com você e toda essa bagagem é como caminhar ao lado de algo que nunca se repete, algo que muda e surpreende a cada instante. Você é aquela pausa boa no meio de um dia barulhento, o riso inesperado que muda o clima de uma noite inteira, o olhar que prende e distrai ao mesmo tempo. Poder te fazer rir as vezes em dias nublados e pode estar com você nos melhores dias, e poder aliviar pelo menos um pouco do peso do seu dia a dia é algo sem igual do qual eu repetiria diversas vezes.",
+        "E é aí que no meio da viagem, tem essa rosa. Talvez impensável durante o percurso da viagem, mas ela se tornaria um símbolo de todo o seu esplendor que você até conhece em partes. O seu vermelho vibrante, uma exímia representação do delicado escarlate que cobre o seu contorno como um vestido de valsa vitoriano, que remete à sua personalidade contagiante em sua forma de rir, da sua forma de fazer charme, como o arrepio de um primeiro beijo até como o calor de uma noite que não se quer acabar, como a chama viva que não se apaga mesmo depois que a música termina e por falar em música, esse tom de cor que é você se parece muito com o Young and Beautiful que por sinal, também é como você em toda a sua exímia tradução. As pétalas tão suaves quando os moldes de seu rosto, tão suave quanto você criando o roteiro de alguma literatura que poderia desafiar as obras de Clarice Lispector em seu auge, tão lindas quando os pequenos detalhes que caracterizam você, seu rosto, seu jeito, simplesmente você. As espinhas o modo de ser sincera e um anúncio contra as surras que a vida um dia já te deu, se protegendo. Mas também é uma prova de que você continua sendo alguém bom pra quem se diz desgostar de pessoas, pois esses espinhos agem apenas pra quem tenta fazer algo contra você, como se estivesse gritando silenciosamente para afastar o que não presta e permitir que apenas o que é verdadeiro chegue perto.",
+        "E, assim como uma rosa, você é um convite ao cuidado e à admiração e não por ser intocável, mas por ser rara demais para ser tratada de qualquer maneira. E assim, você segue a sua viagem mesmo que a pé, tendo tanto o símbolo dessa rosa em sua perna quanto a levando para todos os cantos. Você continua sendo essa raridade, percorrendo o seu caminho e não deixando que tentem colocar regras em você ou que te oprimam. Dentre todas as tempestades que você passou, você se tornou cada vez mais cintilante. Suas raízes remetem até aos seus caprichos, como de alguém que passava o dia todo até uma campeã medalhista de um trabalho do qual se dedicou tanto. Dentre chuvas e tempestades, de devaneios e madrugadas inquietas, você seguiu florescendo de um jeito que não se explica, apenas se contempla. E mesmo quando o vento parecia querer arrancar suas pétalas, você as transformou em histórias para levar no bolso. Hoje, essa rosa não é só um símbolo que você carrega, mas também um reflexo vivo da coisa magnífica que você anda se tornando!",
+        "E por meio que tenha algum obstáculo pelo seu caminho, até um que possa ser meio difícil de você passar por cima ou de dar uma bicuda na cara desse empecilho, é sempre importante de lembrar algumas coisas ao seu respeito. Você tem um coração BELISSIMO, você é mega inteligente mesmo que as vezes duvide disso, você é MUITO importante pra mim. Você é muito divertida ( até demais as vezes), você é única e muito especial mesmo. Você é realmente digna das melhores coisas possíveis do mundo, você é perfeita como você é, você é corajosa, maravilhosa, queridissima até porque metade das pessoas queriam ter um pingo da coragem e disso tudo que você tem. Você é rara, você é amável, você é incrível num ponto absurdo. E é com orgulho que eu tenho de dizer isso e um pouco mais.",
+        "E é nessa trajetória que eu te dou um spoiler: eu consegui contemplar você se tornar a melhor versão de sí, dentre toda essa viagem o seu destino sempre foi esse. Sempre foi de brilhar, sempre foi de ser a pessoa encantadora que dia após dias vem sendo tão exímia que o seu talento finalmente foi reconhecido. E no fim, ainda pude estar perto de você pra dizer que você só dá orgulho, e que sobretudo você é a número um que subiu no pódio, merecidamente. E essa linda viagem é mais que certa de acontecer, por que esse é o seu destino: ser essa viagem inesquecível que você é."
+    ];
+
+    function typeWriterEffect(elementId, text, speed = 30) {
+        clearTimeout(typingTimeout); // limpa qualquer animação anterior
+        let i = 0;
+        const element = document.getElementById(elementId);
+        element.textContent = "";
+        
+        function typing() {
+            if (i < text.length) {
+                element.textContent += text.charAt(i);
+                i++;
+                typingTimeout = setTimeout(typing, speed);
+            }
+        }
+        typing();
+    }
+
+    function startSlides() {
+        document.getElementById("introScreen").style.display = "none";
+        document.getElementById("slideshow").style.display = "block";
+        music.play();
+        showSlide(0);
+    }
+
+    function showSlide(n) {
+        slides.forEach(slide => slide.style.display = "none");
+        currentSlide = (n + slides.length) % slides.length;
+        slides[currentSlide].style.display = "flex";
+        typeWriterEffect(`text${currentSlide+1}`, slideTexts[currentSlide]);
+    }
+
+    function changeSlide(n) {
+        showSlide(currentSlide + n);
+    }
+</script>
+
+</body>
+</html>
